@@ -40,8 +40,14 @@
             <div class="card">
                 <div class="card-body">
                     <div class="row justify-content-between">
-                        <div class="col-sm-6">
+                        <div class="col-sm-6 d-flex align-items-center" style="gap: 8px;">
                             <a href="{{ route('admin.testimony.create') }}" class="btn btn-primary btn btn-rounded"><span class="btn-icon-left text-primary"><i class="fa-solid fa-pen-to-square"></i></span>Add</a>
+                            <form id="sync-testimony-form" action="{{ route('admin.testimony.sync') }}" method="POST" class="d-inline">
+                                @csrf
+                                <button type="button" onclick="confirmSyncTestimony()" class="btn btn-success btn-rounded">
+                                    <i class="fa-solid fa-rotate mr-1"></i> Sync Testimoni Terbaru
+                                </button>
+                            </form>
                         </div>
                         <div class="col-sm-6">
                             <form action="{{ route('admin.testimony.index') }}" method="GET" class="d-flex">
@@ -82,7 +88,7 @@
                                         </div>
                                     </td>
                                     <td>
-                                        <img src="{{ asset(Str::startsWith($t->image, ['http://', 'https://']) ? $t->image : (Str::startsWith($t->image, 'storage/') ? $t->image : (Str::startsWith($t->image, ['testimonials/', 'testimonies/']) ? 'storage/' . $t->image : 'storage/testimonies/' . $t->image))) }}" onerror="this.onerror=null;this.src='{{ asset('admin/images/default-avatar.svg') }}';" class="admin-index-image">
+                                        <img src="{{ $t->image ? asset(Str::startsWith($t->image, ['http://', 'https://']) ? $t->image : (Str::startsWith($t->image, 'storage/') ? $t->image : (Str::startsWith($t->image, ['testimonials/', 'testimonies/']) ? 'storage/' . $t->image : 'storage/testimonies/' . $t->image))) : asset('admin/images/default-avatar.svg') }}" onerror="this.onerror=null;this.src='{{ asset('admin/images/default-avatar.svg') }}';" class="admin-index-image">
                                     </td>
                                 </tr>
                                 @empty
@@ -155,6 +161,22 @@
                 });
             }
         })
+    }
+    function confirmSyncTestimony() {
+        Swal.fire({
+            title: 'SYNC TESTIMONI TERBARU?',
+            text: "Semua data testimoni lama akan diganti dengan data testimoni terbaru dari seeder.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#28a745',
+            cancelButtonColor: '#d33',
+            cancelButtonText: 'BATAL',
+            confirmButtonText: 'YA, SYNC SEKARANG!',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById('sync-testimony-form').submit();
+            }
+        });
     }
 </script>
 

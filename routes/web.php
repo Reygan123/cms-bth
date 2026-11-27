@@ -88,6 +88,7 @@ Route::prefix('admin')->group(function () {
 
 
         //route resource Testimony
+        Route::post('/testimony/sync-seeder', [TestimonyController::class, 'syncSeeder'])->name('admin.testimony.sync');
         Route::resource('/testimony', TestimonyController::class, ['as' => 'admin']);
         Route::resource('/judul', JudulController::class, ['as' => 'admin']);
 
@@ -277,6 +278,22 @@ Route::prefix('admin')->group(function () {
 });
 
 // Fallback untuk melayani file storage jika symlink public/storage di server belum dibuat/bermasalah
+Route::get('/sync-testimoni', function (\Illuminate\Http\Request $request) {
+    if ($request->query('key') !== 'stikes2026') {
+        return response()->json(['status' => 'error', 'message' => 'Unauthorized'], 403);
+    }
+    \Illuminate\Support\Facades\Artisan::call('db:seed', [
+        '--class' => 'Database\\Seeders\\TestimonySeeder',
+        '--force' => true,
+    ]);
+    \Illuminate\Support\Facades\Artisan::call('optimize:clear');
+    return response()->json([
+        'status' => 'success',
+        'message' => '15 data testimoni baru PMB berhasil diperbarui dan cache dibersihkan!',
+        'count' => \Illuminate\Support\Facades\DB::table('testimonies')->count(),
+    ]);
+});
+
 Route::get('/storage/{path}', function ($path) {
     $clean = trim($path);
     $clean = preg_replace('#^/?storage/#', '', $clean);

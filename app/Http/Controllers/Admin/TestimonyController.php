@@ -207,4 +207,17 @@ class TestimonyController extends Controller
             ]);
         }
     }
+
+    /**
+     * Replace all testimonies from TestimonySeeder without manual SQL import.
+     */
+    public function syncSeeder()
+    {
+        $seeder = new \Database\Seeders\TestimonySeeder();
+        $inserted = $seeder->run();
+
+        return redirect()
+            ->route('admin.testimony.index')
+            ->with(['success' => "Berhasil memperbarui {$inserted} data testimoni terbaru!"]);
+    }
 }
