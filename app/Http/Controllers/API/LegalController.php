@@ -17,16 +17,33 @@ class LegalController extends Controller
     public function index()
     {
         $legals = Legal::all()->map(function ($legal) {
-        return [
-            'id'          => $legal->id,
-            'title'       => $legal->title,
-            'description' => $legal->description,
-            'image'       => $legal->image,
-            'file'        => $legal->file ? Storage::url('identities/'.$legal->file) : null,
-        ];
-    });
+            $filePath = null;
+            if (!empty($legal->file)) {
+                $cleanFile = ltrim($legal->file, '/');
+                if (str_starts_with($cleanFile, 'http://') || str_starts_with($cleanFile, 'https://')) {
+                    $filePath = $cleanFile;
+                } elseif (str_starts_with($cleanFile, 'storage/')) {
+                    $filePath = '/' . $cleanFile;
+                } elseif (str_starts_with($cleanFile, 'files/')) {
+                    $filePath = '/storage/' . $cleanFile;
+                } else {
+                    $filePath = '/storage/files/' . $cleanFile;
+                }
+            } elseif (!empty($legal->image) && str_ends_with(strtolower($legal->image), '.pdf')) {
+                $cleanImage = ltrim($legal->image, '/');
+                $filePath = str_starts_with($cleanImage, 'storage/') ? '/' . $cleanImage : '/storage/' . $cleanImage;
+            }
 
-    return response()->json($legals, 200);
+            return [
+                'id'          => $legal->id,
+                'title'       => $legal->title,
+                'description' => $legal->description,
+                'image'       => $legal->image,
+                'file'        => $filePath,
+            ];
+        });
+
+        return response()->json($legals, 200);
     }
 
     /**

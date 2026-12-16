@@ -57,7 +57,7 @@ class LegalController extends Controller
         // Save to DB
         Legal::create([
             'title'       => $request->title,
-            'description' => $request->description,
+            'description' => $request->description ?? '',
             'image'       => $image->hashName(),
             'file'        => $file->hashName(),
         ]);
@@ -90,14 +90,14 @@ class LegalController extends Controller
     public function update(Request $request, Legal $legal)
     {
         $this->validate($request, [
-            'image' => 'nullable|image|mimes:jpeg,jpg,png|max:1500',
+            'image' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:1500',
             'file'  => 'nullable|mimes:jpeg,jpg,png,pdf|max:5500',
             'title' => 'required',
         ]);
 
         $data = [
             'title'       => $request->title,
-            'description' => $request->description,
+            'description' => $request->description ?? '',
         ];
 
         // handle image jika ada
@@ -142,6 +142,9 @@ class LegalController extends Controller
     {
         $legal = Legal::findOrFail($id);
         Storage::disk('local')->delete('public/identities/'.basename($legal->image));
+        if ($legal->file && Storage::exists('public/files/' . $legal->file)) {
+            Storage::delete('public/files/' . $legal->file);
+        }
         $legal->delete();
 
         if($legal){
