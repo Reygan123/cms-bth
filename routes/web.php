@@ -45,6 +45,10 @@ Route::prefix('admin')->group(function () {
         //route resource banner
         Route::resource('/sidebanner', SidebannerController::class,['as' => 'admin']);
 
+        //route resource popup banner
+        Route::resource('/popup', PopupController::class, ['as' => 'admin']);
+        Route::patch('/popup/{popup}/toggle', [PopupController::class, 'toggle'])->name('admin.popup.toggle');
+
         //Profil
         
         //route resource sambutan
@@ -307,7 +311,7 @@ Route::get('/storage/{path}', function ($path) {
         'sideBanner-image', 'beasiswa-images', 'identity-image', 'legalDocument-image',
         'ourteam-image', 'ourteams', 'supports', 'timeline', 'timeline-image',
         'usps', 'ekosistem-images', 'category-image', 'categories', 'jurnal-images',
-        'files', 'pengumuman-files', 'unggulans', 'benefits', 'catatans', 'ekskuls', 'seragams', 'stories', 'socials'
+        'files', 'pengumuman-files', 'unggulans', 'benefits', 'catatans', 'ekskuls', 'seragams', 'stories', 'socials', 'popups'
     ];
 
     // Deteksi dan bersihkan folder bertumpuk (seperti partners/partner-image/... atau posts/post-image/...)

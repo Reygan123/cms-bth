@@ -23,6 +23,7 @@ Route::get('/slider', [SliderController::class, 'index'])->name('slider');
 Route::get('/slider-home', [SliderController::class, 'indexHome'])->name('slider.home');
 Route::get('/sidebanner', [SliderController::class, 'indexSideBanner'])->name('banner');
 Route::get('/side-baner', [SliderController::class, 'indexSideBanner'])->name('side-baner');
+Route::get('/popup', [PopupController::class, 'index'])->name('popup');
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/partner', [PartnerController::class, 'index'])->name('partner');
 Route::get('/partner-home', [PartnerController::class, 'indexHome'])->name('partner.home');

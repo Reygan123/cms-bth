@@ -199,6 +199,18 @@
                                                 @enderror
                                             </div>
                                         </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="text-label" for="registration_video_url">URL Video Panduan Pendaftaran (Cloudinary / YouTube / MP4)</label>
+                                                <input class="form-control" type="text" id="registration_video_url" name="registration_video_url"
+                                                    value="{{ old('registration_video_url', $identity->registration_video_url ?? '') }}"
+                                                    placeholder="https://player.cloudinary.com/embed/?cloud_name=... atau link YouTube / .mp4">
+                                                <small class="text-muted">Mendukung link Cloudinary, YouTube, atau file .mp4 langsung. Kosongkan untuk memakai video default.</small>
+                                                @error('registration_video_url')
+                                                    <div class="text-danger small mt-1">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+                                        </div>
                                         {{-- <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="text-label" for="link">Donation Link</label>

@@ -168,6 +168,7 @@
                     <li><a href="{{ route('admin.identity.edit', 1) }}">Identity</a></li>
                     <li><a href="{{ route('admin.header.index') }}">Header</a></li>
                     <li><a href="{{ route('admin.sidebanner.edit', 1) }}">Side Banner</a></li>
+                    <li><a href="{{ route('admin.popup.index') }}">Popup Banner</a></li>
                     <li><a href="{{ route('admin.slider.index') }}">Slider</a></li>
                     <li><a href="{{ route('admin.pixel.edit', 1) }}">Meta Pixel</a></li>
                     <li><a href="{{ route('admin.ganalytics.edit', 1) }}">Google Analytics</a></li>

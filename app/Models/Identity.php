@@ -16,7 +16,7 @@ class Identity extends Model
      * @var array
      */
     protected $fillable = [
-        'logo','favicon','day_service','time_service','year','name', 'description','address','gmap','phone','email','fb','ig','tt','yt'
+        'logo','favicon','day_service','time_service','year','name', 'description','address','gmap','phone','email','fb','ig','tt','yt','registration_video_url'
     ];
  
 

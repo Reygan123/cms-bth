@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Identity;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 class IdentityController extends Controller
@@ -29,10 +30,10 @@ class IdentityController extends Controller
 
     public function update(Request $request, Identity $identity){
         $this->validate($request, [
-            'name'             => 'required',
-            'logo' => 'image|mimes:jpeg,jpg,png,webp|max:300',
-            'favicon' => 'image|mimes:jpeg,jpg,png,webp|max:75',
-
+            'name'                   => 'required',
+            'logo'                   => 'image|mimes:jpeg,jpg,png,webp|max:300',
+            'favicon'                => 'image|mimes:jpeg,jpg,png,webp|max:75',
+            'registration_video_url' => 'nullable|string|max:500',
         ]); 
 
         $images = [];
@@ -63,23 +64,29 @@ class IdentityController extends Controller
         }
 
         // Update other fields
-        $identity->update([
-            'name'                   => $request->name,
-            'year'                   => $request->year,
-            'day_service'                   => $request->day_service,
-            'time_service'                   => $request->time_service,
-            'description'                   => $request->description,
-            'address'                   => $request->address,
-            'gmap'                   => $request->gmap,
-            'phone'                   => $request->phone,
-            'email'                   => $request->email,
-            'fb'                   => $request->fb,
-            'ig'                   => $request->ig,
-            'tt'                   => $request->tt,
-            'yt'                   => $request->yt,
-            'logo'                => $images['logo'] ?? $identity->logo,
-            'favicon'                => $images['favicon'] ?? $identity->favicon,
-        ]);
+        $updateData = [
+            'name'         => $request->name,
+            'year'         => $request->year,
+            'day_service'  => $request->day_service,
+            'time_service' => $request->time_service,
+            'description'  => $request->description,
+            'address'      => $request->address,
+            'gmap'         => $request->gmap,
+            'phone'        => $request->phone,
+            'email'        => $request->email,
+            'fb'           => $request->fb,
+            'ig'           => $request->ig,
+            'tt'           => $request->tt,
+            'yt'           => $request->yt,
+            'logo'         => $images['logo'] ?? $identity->logo,
+            'favicon'      => $images['favicon'] ?? $identity->favicon,
+        ];
+
+        if (Schema::hasColumn('identities', 'registration_video_url')) {
+            $updateData['registration_video_url'] = $request->registration_video_url;
+        }
+
+        $identity->update($updateData);
 
         if($identity){
             //redirect dengan pesan sukses
