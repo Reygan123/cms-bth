@@ -18,14 +18,14 @@ class PopupSeeder extends Seeder
             [
                 'title' => 'PMB Gelombang 1 Resmi Dibuka (TA 2027/2028)',
                 'image' => 'popup-pmb-gelombang-1.webp',
-                'link' => 'https://pmb.stikesbudiluhurcimahi.ac.id/login',
+                'link' => 'https://pendaftaran.stikesbudiluhurcimahi.ac.id/login',
                 'order' => 1,
                 'is_active' => true,
             ],
             [
                 'title' => 'Pilihan Program Studi & Syarat Pendaftaran PMB',
                 'image' => 'popup-program-studi-syarat.webp',
-                'link' => 'https://pmb.stikesbudiluhurcimahi.ac.id/login',
+                'link' => 'https://pendaftaran.stikesbudiluhurcimahi.ac.id/login',
                 'order' => 2,
                 'is_active' => true,
             ],

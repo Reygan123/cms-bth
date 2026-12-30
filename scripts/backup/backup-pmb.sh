@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Script Backup Harian Otomatis - CMS PMB STIKes Budi Luhur Cimahi (cms-bth)
+# Script Backup Harian Otomatis - CMS PMB STIKes Budi Luhur Cimahi (cms-pmb-stikes)
 # Backup: MySQL DB + storage/app/public (gambar & PDF) + .env + SHA256SUMS
-# Tujuan: Lokal VPS (/var/backups/pmb-stikes) + Google Drive (via rclone)
+# Tujuan: Lokal VPS (/var/backups/pmb-stikes) [opsional sync cloud via rclone]
 # Retensi: 14 hari (lokal & Google Drive)
 # ==============================================================================
 
@@ -13,7 +13,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR="${APP_DIR:-$(cd "${SCRIPT_DIR}/../.." && pwd)}"
 BACKUP_ROOT="${BACKUP_ROOT:-/var/backups/pmb-stikes}"
 RETENTION_DAYS="${RETENTION_DAYS:-14}"
-ENABLE_GDRIVE="${ENABLE_GDRIVE:-1}"
+ENABLE_GDRIVE="${ENABLE_GDRIVE:-0}"
 RCLONE_REMOTE="${RCLONE_REMOTE:-gdrive:Backups/PMB-STIKes}"
 LOCK_FILE="${LOCK_FILE:-/tmp/pmb-stikes-backup.lock}"
 LOG_FILE="${LOG_FILE:-/var/log/pmb-stikes-backup.log}"
@@ -218,7 +218,7 @@ if [[ "${ENABLE_GDRIVE}" == "1" ]]; then
     rclone rmdirs "${RCLONE_REMOTE}" --leave-root 2>&1 | tee -a "${LOG_FILE}" || true
     log "    OK pembersihan Google Drive selesai."
 else
-    log "INFO: Upload Google Drive dilewati (ENABLE_GDRIVE=${ENABLE_GDRIVE})."
+    log "INFO: Backup lokal VPS aktif (cloud sync nonaktif, set ENABLE_GDRIVE=1 untuk aktifkan rclone)."
 fi
 
 # 6. Hapus backup lokal lebih lama dari RETENTION_DAYS (hanya setelah semua langkah sukses)

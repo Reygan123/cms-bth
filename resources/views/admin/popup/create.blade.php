@@ -27,7 +27,7 @@
                                 <div class="form-group mb-4">
                                     <label class="text-label" for="link">URL Link Tujuan (Opsional)</label>
                                     <input class="form-control" type="text" id="link" name="link"
-                                        value="{{ old('link') }}" placeholder="https://pmb.stikesbudiluhurcimahi.ac.id/login atau /jalur-dan-jadwal">
+                                        value="{{ old('link') }}" placeholder="https://pendaftaran.stikesbudiluhurcimahi.ac.id/login atau /jalur-dan-jadwal">
                                     <small class="text-muted">Bisa URL eksternal (https://...) atau route internal (contoh: /jalur-dan-jadwal). Kosongkan jika hanya info gambar.</small>
                                     @error('link')
                                         <div class="text-danger small mt-1">{{ $message }}</div>

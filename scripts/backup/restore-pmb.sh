@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Script Restore - CMS PMB STIKes Budi Luhur Cimahi (cms-bth)
+# Script Restore - CMS PMB STIKes Budi Luhur Cimahi (cms-pmb-stikes)
 # Mendukung restore dari folder lokal VPS maupun unduh langsung dari Google Drive.
 # ==============================================================================
 
